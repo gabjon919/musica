@@ -1,0 +1,381 @@
+/* ==========================================
+   VARIÁVEIS GLOBAIS E RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-dark: #1a1a2e;
+    --color-secondary: #16213e;
+    --color-light: #f4f4f9;
+    --color-gold: #d4af37;
+    --color-gold-dark: #b8941f;
+    --color-shadow: rgba(0, 0, 0, 0.15);
+    --color-shadow-hover: rgba(212, 175, 55, 0.3);
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #f4f4f9 0%, #e8e8ee 100%);
+    color: var(--color-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CONTAINER PRINCIPAL
+   ========================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+}
+
+.title {
+    font-family: var(--font-title);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   CONTROLES
+   ========================================== */
+.controls-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.btn {
+    font-family: var(--font-body);
+    padding: 0.9rem 1.8rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px var(--color-shadow);
+    letter-spacing: 0.5px;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.btn-primary {
+    background: var(--color-gold);
+    color: var(--color-dark);
+}
+
+.btn-primary:hover {
+    background: var(--color-gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--color-shadow-hover);
+}
+
+.btn-secondary {
+    background: var(--color-secondary);
+    color: var(--color-light);
+}
+
+.btn-secondary:hover {
+    background: var(--color-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 26, 46, 0.3);
+}
+
+.btn-accent {
+    background: var(--color-light);
+    color: var(--color-dark);
+    border: 2px solid var(--color-gold);
+}
+
+.btn-accent:hover {
+    background: var(--color-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--color-shadow-hover);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   SEÇÕES
+   ========================================== */
+.section-title {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   LINHA DA MÚSICA
+   ========================================== */
+.music-line-section {
+    margin-bottom: 4rem;
+}
+
+.music-line-container {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px var(--color-shadow);
+    border: 2px solid var(--color-gold);
+}
+
+.music-line {
+    min-height: 200px;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 1rem;
+    border: 2px dashed rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    background: rgba(244, 244, 249, 0.5);
+    align-items: center;
+}
+
+.music-line::-webkit-scrollbar {
+    height: 8px;
+}
+
+.music-line::-webkit-scrollbar-track {
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 4px;
+}
+
+.music-line::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 4px;
+}
+
+.empty-message {
+    width: 100%;
+    text-align: center;
+    color: var(--color-secondary);
+    font-style: italic;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ==========================================
+   BARALHO DE CARTAS
+   ========================================== */
+.deck-section {
+    margin-bottom: 3rem;
+}
+
+.deck-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+/* ==========================================
+   CARTA MUSICAL
+   ========================================== */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 16px var(--color-shadow);
+    cursor: grab;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px var(--color-shadow-hover);
+    border-color: var(--color-gold);
+}
+
+.card.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.card.in-music-line {
+    border-color: var(--color-gold);
+}
+
+.card-staff {
+    width: 100%;
+    height: 120px;
+    margin-bottom: 1rem;
+}
+
+.card-button {
+    width: 100%;
+    padding: 0.6rem;
+    background: var(--color-dark);
+    color: var(--color-light);
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+}
+
+.card-button:hover {
+    background: var(--color-gold);
+    color: var(--color-dark);
+}
+
+.card-button:active {
+    transform: scale(0.95);
+}
+
+.card-number {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--color-gold);
+    color: var(--color-dark);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--color-secondary);
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(26, 26, 46, 0.1);
+    margin-top: 3rem;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem 0.5rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .controls-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .deck-container {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .music-line-container {
+        padding: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .deck-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    .card-staff {
+        height: 100px;
+    }
+}
+
+/* ==========================================
+   ANIMAÇÕES
+   ========================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+.card:nth-child(7) { animation-delay: 0.35s; }
+.card:nth-child(8) { animation-delay: 0.4s; }
+.card:nth-child(9) { animation-delay: 0.45s; }
+.card:nth-child(10) { animation-delay: 0.5s; }

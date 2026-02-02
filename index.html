@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maestro - Jogo Musical Interativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Maestro</h1>
+            <p class="subtitle">Crie sua própria composição musical</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Área de Controles -->
+            <section class="controls-section">
+                <button class="btn btn-primary" id="playAllBtn" data-testid="play-all-btn">
+                    <span class="btn-icon">▶</span>
+                    Tocar Música Completa
+                </button>
+                <button class="btn btn-secondary" id="clearAllBtn" data-testid="clear-all-btn">
+                    <span class="btn-icon">✕</span>
+                    Limpar Tudo
+                </button>
+                <button class="btn btn-accent" id="downloadAudioBtn" data-testid="download-audio-btn">
+                    <span class="btn-icon">🎵</span>
+                    Baixar Áudio (WAV)
+                </button>
+                <button class="btn btn-accent" id="downloadPdfBtn" data-testid="download-pdf-btn">
+                    <span class="btn-icon">📄</span>
+                    Baixar Partitura (PDF)
+                </button>
+            </section>
+
+            <!-- Linha da Música -->
+            <section class="music-line-section">
+                <h2 class="section-title">Sua Composição</h2>
+                <div class="music-line-container">
+                    <div class="music-line" id="musicLine" data-testid="music-line">
+                        <div class="empty-message" data-testid="empty-message">
+                            Arraste as cartas aqui para criar sua música
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Baralho de Cartas -->
+            <section class="deck-section">
+                <h2 class="section-title">Cartas Musicais</h2>
+                <div class="deck-container" id="deckContainer" data-testid="deck-container">
+                    <!-- Cartas serão geradas via JavaScript -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Arraste as cartas para criar sua melodia • Compatível com mouse e toque</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
